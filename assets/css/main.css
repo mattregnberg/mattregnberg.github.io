@@ -51,6 +51,180 @@ body {
 	-webkit-text-size-adjust: none;
 }
 
+
+
+/* Fullscreen video background */
+
+.video-background-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    overflow: hidden;
+    background: #111;
+}
+
+/* Background video */
+
+.background-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Dark overlay */
+
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Center content */
+
+.hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.overlay-subtitle {
+    color: white;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.showreel-link {
+    color: white;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.7);
+    padding-bottom: 8px;
+    transition: opacity 0.3s ease;
+}
+
+.showreel-link:hover {
+    opacity: 0.6;
+}
+
+/* Bottom navigation */
+
+.bottom-nav {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+}
+
+.nav-link {
+    color: white;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.nav-link:hover {
+    opacity: 0.6;
+}
+
+/* Mobile */
+
+@media screen and (max-width: 736px) {
+
+    .video-background-wrapper {
+        height: calc(100svh - 3rem);
+        min-height: 450px;
+    }
+
+    .video-overlay {
+        padding: 25px;
+    }
+
+    .overlay-subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .showreel-link {
+        font-size: 13px;
+    }
+
+    .bottom-nav {
+        gap: 30px;
+    }
+}
+
+/* Respect reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+    .background-video {
+        display: none;
+    }
+
+    .video-background-wrapper {
+        background: #111;
+    }
+}
+
+
+.overlay-text {
+  color: #ffffff;
+  font-family: sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.hide-text {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* --- New Navigation Styles --- */
+.bottom-nav {
+  position: absolute;
+  bottom: 40px; /* Positions links 40px above the bottom screen edge */
+  left: 50%;
+  transform: translateX(-50%); /* Centers the navigation element horizontally */
+  display: flex;
+  gap: 30px; /* Adds clean spacing between the two links */
+  z-index: 2; /* Forces the navigation above the video tap layer */
+}
+
+.nav-link {
+  color: #ffffff;
+  font-family: sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-decoration: none; /* Removes the default line under links */
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.nav-link:hover {
+  opacity: 1; /* Makes the links illuminate fully when hovered */
+}
+
 mark {
 	background-color: transparent;
 	color: inherit;
@@ -3948,3 +4122,113 @@ letter-spacing: 0.35em;
 			opacity: 1;
 			visibility: visible;
 		}
+
+/* FULLSCREEN VIDEO BACKGROUND */
+
+/* VIDEO BACKGROUND - WORKING VERSION */
+
+.video-background-wrapper {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 3.25em);
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+    background: #111;
+}
+
+.background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+
+/* HOMEPAGE - FIXED FULLSCREEN VIDEO */
+
+body.home {
+    overflow: hidden;
+}
+
+/* Video fills the viewport below the header */
+body.home .video-background-wrapper {
+    position: fixed;
+    top: 3.25em;
+    left: 0;
+    width: 100vw;
+    height: calc(100vh - 3.25em);
+    margin: 0;
+    overflow: hidden;
+    background: #111;
+    z-index: 1;
+}
+
+/* Video itself */
+body.home .background-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+/* Text and navigation over video */
+body.home .video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px;
+}
+
+/* Center content */
+body.home .hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Bottom navigation */
+body.home .bottom-nav {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    z-index: 5;
+    width: max-content;
+}
+
+/* Header must stay above video */
+body.home #header {
+    z-index: 10000;
+}
+
+/* Mobile */
+@media screen and (max-width: 736px) {
+    body.home .video-overlay {
+        padding: 25px;
+    }
+
+    body.home .bottom-nav {
+        bottom: 25px;
+        gap: 30px;
+    }
+}
