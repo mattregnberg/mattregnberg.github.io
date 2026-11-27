@@ -3684,7 +3684,7 @@ letter-spacing: 0.35em;
 		@media screen and (max-width: 480px) {
 
 			#header .logo span {
-				display: none;
+				display: 1;
 			}
 
 			#header nav a[href="#menu"] {
