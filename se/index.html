@@ -56,11 +56,30 @@
                 KOMPOSITÖR AV FILMMUSIK
             </span>
 
-            <a href="https://vimeo.com/1225708698?h=91113712de"
-               target="_blank"
-               class="showreel-link">
-                SE SHOWREEL
-            </a>
+                      <button type="button" class="showreel-link" id="open-showreel">
+    SE SHOWREEL
+</button>
+
+<div class="showreel-modal" id="showreel-modal">
+
+    <button class="showreel-close" id="close-showreel"
+            aria-label="Close video">
+        &times;
+    </button>
+
+
+
+    <div class="showreel-modal-content">
+        <iframe
+            id="showreel-player"
+            src=""
+            data-src="https://player.vimeo.com/video/1250694252?h=a73b8730b5&autoplay=1&autopause=0&title=0&byline=0&portrait=0"
+         allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</div>
         </div>
 
         <nav class="bottom-nav">
@@ -87,6 +106,62 @@
 <script src="../assets/js/breakpoints.min.js"></script>
 <script src="../assets/js/util.js"></script>
 <script src="../assets/js/main.js"></script>
+<script src="https://player.vimeo.com/api/player.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const openButton = document.getElementById('open-showreel');
+    const closeButton = document.getElementById('close-showreel');
+    const modal = document.getElementById('showreel-modal');
+    const iframe = document.getElementById('showreel-player');
+
+    let vimeoPlayer = null;
+
+    function openShowreel() {
+        modal.classList.add('active');
+
+        iframe.src = iframe.dataset.src;
+
+        vimeoPlayer = new Vimeo.Player(iframe);
+
+      
+        vimeoPlayer.play().catch(function(error) {
+            console.log('Autoplay blocked:', error);
+        });
+
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeShowreel() {
+        modal.classList.remove('active');
+
+        if (vimeoPlayer) {
+            vimeoPlayer.pause();
+            vimeoPlayer = null;
+        }
+
+        iframe.src = '';
+        document.body.style.overflow = '';
+    }
+
+    openButton.addEventListener('click', openShowreel);
+    closeButton.addEventListener('click', closeShowreel);
+
+    modal.addEventListener('click', function(event) {
+        if (event.target === modal) {
+            closeShowreel();
+        }
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && modal.classList.contains('active')) {
+            closeShowreel();
+        }
+    });
+
+});
+</script>
 
 </body>
 </html>

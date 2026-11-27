@@ -193,9 +193,171 @@ body {
   transition: opacity 0.4s ease;
 }
 
+/* SHOWREEL FULLSCREEN MODAL */
+
+.showreel-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.97);
+    z-index: 20000;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+}
+
+.showreel-modal.active {
+    display: flex;
+}
+
+.showreel-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    aspect-ratio: 16 / 9;
+}
+
+.showreel-modal-content iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.showreel-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    z-index: 20001;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 45px;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.showreel-close:hover {
+    opacity: 1;
+}
+
+@media screen and (max-width: 736px) {
+    .showreel-modal {
+        padding: 15px;
+    }
+
+    .showreel-modal-content {
+        width: 100%;
+    }
+
+    .showreel-close {
+        top: 10px;
+        right: 15px;
+        font-size: 38px;
+    }
+}
+
+/* Button reset */
+button.showreel-link {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid rgba(255,255,255,.7);
+    border-radius: 0;
+    padding: 0 0 8px;
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
 .hide-text {
   opacity: 0 !important;
   pointer-events: none;
+}
+
+
+/* ELEGANT SHOWREEL BUTTON */
+
+button.showreel-link {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.65) !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    padding: 0 0 8px !important;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+button.showreel-link:hover,
+button.showreel-link:focus,
+button.showreel-link:active {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.65) !important;
+    outline: none !important;
+    box-shadow: none !important;
+    opacity: 0.6;
+}
+
+/* ELEGANT CLOSE BUTTON */
+
+.showreel-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    z-index: 20001;
+
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    color: rgba(255,255,255,0.8) !important;
+    font-family: Arial, sans-serif;
+    font-size: 36px;
+    font-weight: 200;
+    line-height: 1;
+    padding: 5px;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.showreel-close:hover {
+    color: #fff !important;
+    transform: rotate(90deg);
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.showreel-close:focus,
+.showreel-close:active {
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+@media screen and (max-width: 736px) {
+    .showreel-close {
+        top: 15px;
+        right: 18px;
+        font-size: 32px;
+    }
 }
 
 /* --- New Navigation Styles --- */
