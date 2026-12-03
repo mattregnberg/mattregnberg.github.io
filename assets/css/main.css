@@ -110,7 +110,7 @@ body {
 .showreel-link {
     color: white;
     font-size: 15px;
-    letter-spacing: 3px;
+    letter-spacing: 3.5px;
     text-decoration: none;
     border-bottom: 1px solid rgba(255,255,255,0.7);
     padding-bottom: 8px;
@@ -291,11 +291,11 @@ button.showreel-link {
     outline: none !important;
     box-shadow: none !important;
     color: #fff !important;
-    padding: 0 0 8px !important;
+    padding: 0 0 0px !important;
     font-family: inherit;
     font-size: 15px;
     font-weight: 400;
-    letter-spacing: 3px;
+    letter-spacing: 3.5px;
     text-transform: uppercase;
     cursor: pointer;
     transition: opacity 0.3s ease;
@@ -373,14 +373,15 @@ button.showreel-link:active {
 
 .nav-link {
   color: #ffffff;
-  font-family: sans-serif;
+  font-family: inherit;
   font-size: 14px;
-  font-weight: 500;
+
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.25 em;
   text-decoration: none; /* Removes the default line under links */
-  opacity: 0.8;
+  opacity: 1;
   transition: opacity 0.3s ease;
+font-weight: 800;
 }
 
 .nav-link:hover {
@@ -4362,6 +4363,7 @@ body.home .hero-content {
     align-items: center;
     justify-content: center;
     text-align: center;
+font-weight: 800;
 }
 
 /* Bottom navigation */
