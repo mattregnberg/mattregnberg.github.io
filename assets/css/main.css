@@ -228,7 +228,7 @@ body {
 .showreel-close {
     position: absolute;
     top: 20px;
-    right: 35px;
+    right: 13px;
     z-index: 20001;
     background: none;
     border: none;
@@ -317,7 +317,7 @@ button.showreel-link:active {
 .showreel-close {
     position: absolute;
     top: 25px;
-    right: 35px;
+    right: 13px;
     z-index: 20001;
 
     appearance: none;
